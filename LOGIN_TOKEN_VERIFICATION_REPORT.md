@@ -206,7 +206,7 @@ async canActivate(context: ExecutionContext): Promise<boolean> {
 JWT_SECRET=your-secret-key-here
 JWT_EXPIRES_IN=1h
 JWT_REFRESH_EXPIRES_IN=7d
-DB_HOST=localhost
+DB_HOST=192.168.68.100
 DB_PORT=5432
 DB_USERNAME=postgres
 DB_PASSWORD=postgres

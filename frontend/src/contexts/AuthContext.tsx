@@ -39,22 +39,22 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       setUser(response.data);
       setLoading(false);
     } catch (error: any) {
-      // Only clear auth if it's an authentication error (401 or 403)
-      const status = error.response?.status;
-      if (status === 401 || status === 403) {
-        console.error('Authentication failed:', error.response?.data || error.message);
-        localStorage.removeItem('accessToken');
-        setUser(null);
-      } else {
-        // For other errors, log but don't logout - might be temporary network issues
-        console.warn('Profile fetch failed (non-auth error):', error.response?.data || error.message);
-        // Keep user logged in if token exists
-        const token = localStorage.getItem('accessToken');
-        if (!token) {
-          setUser(null);
-        }
-      }
-      setLoading(false);
+      // // Only clear auth if it's an authentication error (401 or 403)
+      // const status = error.response?.status;
+      // if (status === 401 || status === 403) {
+      //   console.error('Authentication failed:', error.response?.data || error.message);
+      //   localStorage.removeItem('accessToken');
+      //   setUser(null);
+      // } else {
+      //   // For other errors, log but don't logout - might be temporary network issues
+      //   console.warn('Profile fetch failed (non-auth error):', error.response?.data || error.message);
+      //   // Keep user logged in if token exists
+      //   const token = localStorage.getItem('accessToken');
+      //   if (!token) {
+      //     setUser(null);
+      //   }
+      // }
+      // setLoading(false);
     }
   };
 
@@ -78,10 +78,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       }
     } catch (error: any) {
       // Clear any existing auth data on login failure
-      console.error('Login failed:', error.response?.data || error.message);
-      localStorage.removeItem('accessToken');
-      setUser(null);
-      throw error; // Re-throw to let Login component handle the error
+      // console.error('Login failed:', error.response?.data || error.message);
+      // localStorage.removeItem('accessToken');
+      // setUser(null);
+      // throw error; // Re-throw to let Login component handle the error
     }
   };
 

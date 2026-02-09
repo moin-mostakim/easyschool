@@ -2,180 +2,19 @@
 # All services (databases, backend services, and frontend) run in Docker
 
 services:
-  # ==================== DATABASES ====================
-  postgres-auth:
-    image: postgres:14
-    container_name: easyschool-postgres-auth
+  # ==================== CENTRALIZED DATABASE ====================
+  easy-school-db:
+    image: postgres:17
+    container_name: easy-school-db
     environment:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
-      POSTGRES_DB: easyschool_auth
+      POSTGRES_DB: postgres
     ports:
-      - "5432:5432"
+      - "35432:5432"
     volumes:
-      - postgres_auth_data:/var/lib/postgresql/data
-    networks:
-      - easyschool-network
-    restart: unless-stopped
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres"]
-      interval: 10s
-      timeout: 5s
-      retries: 5
-
-  postgres-school:
-    image: postgres:14
-    container_name: easyschool-postgres-school
-    environment:
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: postgres
-      POSTGRES_DB: easyschool_school
-    ports:
-      - "5433:5432"
-    volumes:
-      - postgres_school_data:/var/lib/postgresql/data
-    networks:
-      - easyschool-network
-    restart: unless-stopped
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres"]
-      interval: 10s
-      timeout: 5s
-      retries: 5
-
-  postgres-student:
-    image: postgres:14
-    container_name: easyschool-postgres-student
-    environment:
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: postgres
-      POSTGRES_DB: easyschool_student
-    ports:
-      - "5434:5432"
-    volumes:
-      - postgres_student_data:/var/lib/postgresql/data
-    networks:
-      - easyschool-network
-    restart: unless-stopped
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres"]
-      interval: 10s
-      timeout: 5s
-      retries: 5
-
-  postgres-teacher:
-    image: postgres:14
-    container_name: easyschool-postgres-teacher
-    environment:
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: postgres
-      POSTGRES_DB: easyschool_teacher
-    ports:
-      - "5435:5432"
-    volumes:
-      - postgres_teacher_data:/var/lib/postgresql/data
-    networks:
-      - easyschool-network
-    restart: unless-stopped
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres"]
-      interval: 10s
-      timeout: 5s
-      retries: 5
-
-  postgres-parent:
-    image: postgres:14
-    container_name: easyschool-postgres-parent
-    environment:
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: postgres
-      POSTGRES_DB: easyschool_parent
-    ports:
-      - "5436:5432"
-    volumes:
-      - postgres_parent_data:/var/lib/postgresql/data
-    networks:
-      - easyschool-network
-    restart: unless-stopped
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres"]
-      interval: 10s
-      timeout: 5s
-      retries: 5
-
-  postgres-attendance:
-    image: postgres:14
-    container_name: easyschool-postgres-attendance
-    environment:
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: postgres
-      POSTGRES_DB: easyschool_attendance
-    ports:
-      - "5437:5432"
-    volumes:
-      - postgres_attendance_data:/var/lib/postgresql/data
-    networks:
-      - easyschool-network
-    restart: unless-stopped
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres"]
-      interval: 10s
-      timeout: 5s
-      retries: 5
-
-  postgres-exam:
-    image: postgres:14
-    container_name: easyschool-postgres-exam
-    environment:
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: postgres
-      POSTGRES_DB: easyschool_exam
-    ports:
-      - "5438:5432"
-    volumes:
-      - postgres_exam_data:/var/lib/postgresql/data
-    networks:
-      - easyschool-network
-    restart: unless-stopped
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres"]
-      interval: 10s
-      timeout: 5s
-      retries: 5
-
-  postgres-fees:
-    image: postgres:14
-    container_name: easyschool-postgres-fees
-    environment:
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: postgres
-      POSTGRES_DB: easyschool_fees
-    ports:
-      - "5439:5432"
-    volumes:
-      - postgres_fees_data:/var/lib/postgresql/data
-    networks:
-      - easyschool-network
-    restart: unless-stopped
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres"]
-      interval: 10s
-      timeout: 5s
-      retries: 5
-
-  postgres-communication:
-    image: postgres:14
-    container_name: easyschool-postgres-communication
-    environment:
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: postgres
-      POSTGRES_DB: easyschool_communication
-    ports:
-      - "5440:5432"
-    volumes:
-      - postgres_communication_data:/var/lib/postgresql/data
-    networks:
-      - easyschool-network
+      - easy-school-db:/var/lib/postgresql/data
+      - ./init-databases.sql:/docker-entrypoint-initdb.d/init-databases.sql
     restart: unless-stopped
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U postgres"]
@@ -194,7 +33,7 @@ services:
     environment:
       - PORT=3001
       - NODE_ENV=development
-      - DB_HOST=postgres-auth
+      - DB_HOST=easy-school-db
       - DB_PORT=5432
       - DB_USERNAME=postgres
       - DB_PASSWORD=postgres
@@ -206,12 +45,10 @@ services:
       - ./services/auth-service:/app
       - ./shared:/app/../../shared
       - /app/node_modules
-    networks:
-      - easyschool-network
     restart: unless-stopped
     command: sh -c "cd /app/../../shared && npm ci 2>/dev/null || true && npm run build && cd /app && npm run start:dev"
     depends_on:
-      postgres-auth:
+      easy-school-db:
         condition: service_healthy
 
   school-service:
@@ -224,7 +61,7 @@ services:
     environment:
       - PORT=3002
       - NODE_ENV=development
-      - DB_HOST=postgres-school
+      - DB_HOST=easy-school-db
       - DB_PORT=5432
       - DB_USERNAME=postgres
       - DB_PASSWORD=postgres
@@ -232,11 +69,9 @@ services:
     volumes:
       - ./services/school-service:/app
       - /app/node_modules
-    networks:
-      - easyschool-network
     restart: unless-stopped
     depends_on:
-      postgres-school:
+      easy-school-db:
         condition: service_healthy
 
   student-service:
@@ -251,19 +86,17 @@ services:
       - NODE_ENV=development
       - DB_HOST=postgres-student
       - DB_PORT=5432
+      - DB_USERNeasy-school-db
+      - DB_PORT=5432
       - DB_USERNAME=postgres
       - DB_PASSWORD=postgres
       - DB_DATABASE=easyschool_student
     volumes:
       - ./services/student-service:/app
       - /app/node_modules
-    networks:
-      - easyschool-network
     restart: unless-stopped
     depends_on:
-      postgres-student:
-        condition: service_healthy
-
+      easy-school-db
   teacher-service:
     build:
       context: ./services/teacher-service
@@ -276,19 +109,17 @@ services:
       - NODE_ENV=development
       - DB_HOST=postgres-teacher
       - DB_PORT=5432
+      - DB_USERNeasy-school-db
+      - DB_PORT=5432
       - DB_USERNAME=postgres
       - DB_PASSWORD=postgres
       - DB_DATABASE=easyschool_teacher
     volumes:
       - ./services/teacher-service:/app
       - /app/node_modules
-    networks:
-      - easyschool-network
     restart: unless-stopped
     depends_on:
-      postgres-teacher:
-        condition: service_healthy
-
+      easy-school-db
   parent-service:
     build:
       context: ./services/parent-service
@@ -303,19 +134,17 @@ services:
       - DB_PORT=5432
       - DB_USERNAME=postgres
       - DB_PASSWORD=postgres
+      - DB_DATABeasy-school-db
+      - DB_PORT=5432
+      - DB_USERNAME=postgres
+      - DB_PASSWORD=postgres
       - DB_DATABASE=easyschool_parent
     volumes:
       - ./services/parent-service:/app
       - /app/node_modules
-    networks:
-      - easyschool-network
     restart: unless-stopped
     depends_on:
-      postgres-parent:
-        condition: service_healthy
-
-  attendance-service:
-    build:
+      easy-school-db
       context: ./services/attendance-service
       dockerfile: Dockerfile
     container_name: easyschool-attendance-service
@@ -328,19 +157,17 @@ services:
       - DB_PORT=5432
       - DB_USERNAME=postgres
       - DB_PASSWORD=postgres
+      - DB_DATABeasy-school-db
+      - DB_PORT=5432
+      - DB_USERNAME=postgres
+      - DB_PASSWORD=postgres
       - DB_DATABASE=easyschool_attendance
     volumes:
       - ./services/attendance-service:/app
       - /app/node_modules
-    networks:
-      - easyschool-network
     restart: unless-stopped
     depends_on:
-      postgres-attendance:
-        condition: service_healthy
-
-  exam-service:
-    build:
+      easy-school-db
       context: ./services/exam-service
       dockerfile: Dockerfile
     container_name: easyschool-exam-service
@@ -355,19 +182,17 @@ services:
       - DB_PASSWORD=postgres
       - DB_DATABASE=easyschool_exam
     volumes:
+      - ./serviceasy-school-db
+      - DB_PORT=5432
+      - DB_USERNAME=postgres
+      - DB_PASSWORD=postgres
+      - DB_DATABASE=easyschool_exam
+    volumes:
       - ./services/exam-service:/app
       - /app/node_modules
-    networks:
-      - easyschool-network
     restart: unless-stopped
     depends_on:
-      postgres-exam:
-        condition: service_healthy
-
-  fees-service:
-    build:
-      context: ./services/fees-service
-      dockerfile: Dockerfile
+      easy-school-dbockerfile
     container_name: easyschool-fees-service
     ports:
       - "3008:3008"
@@ -380,19 +205,17 @@ services:
       - DB_PASSWORD=postgres
       - DB_DATABASE=easyschool_fees
     volumes:
+      - ./serviceasy-school-db
+      - DB_PORT=5432
+      - DB_USERNAME=postgres
+      - DB_PASSWORD=postgres
+      - DB_DATABASE=easyschool_fees
+    volumes:
       - ./services/fees-service:/app
       - /app/node_modules
-    networks:
-      - easyschool-network
     restart: unless-stopped
     depends_on:
-      postgres-fees:
-        condition: service_healthy
-
-  communication-service:
-    build:
-      context: ./services/communication-service
-      dockerfile: Dockerfile
+      easy-school-dbockerfile
     container_name: easyschool-communication-service
     ports:
       - "3009:3009"
@@ -407,19 +230,17 @@ services:
     volumes:
       - ./services/communication-service:/app
       - /app/node_modules
-    networks:
-      - easyschool-network
+    networks:easy-school-db
+      - DB_PORT=5432
+      - DB_USERNAME=postgres
+      - DB_PASSWORD=postgres
+      - DB_DATABASE=easyschool_communication
+    volumes:
+      - ./services/communication-service:/app
+      - /app/node_modules
     restart: unless-stopped
     depends_on:
-      postgres-communication:
-        condition: service_healthy
-
-  api-gateway:
-    build:
-      context: .
-      dockerfile: ./services/api-gateway/Dockerfile
-    container_name: easyschool-api-gateway
-    ports:
+      easy-school-db
       - "3000:3000"
     environment:
       - PORT=3000
@@ -449,6 +270,12 @@ services:
       - auth-service
       - school-service
       - student-service
+    restart: unless-stopped
+    command: sh -c "cd /app/../../shared && npm ci 2>/dev/null || true && npm run build && cd /app && npm run start:dev"
+    depends_on:
+      - auth-service
+      - school-service
+      - student-service
       - teacher-service
       - parent-service
       - attendance-service
@@ -470,24 +297,10 @@ services:
     environment:
       - NODE_ENV=development
       - VITE_API_URL=http://api-gateway:3000
-    networks:
-      - easyschool-network
     restart: unless-stopped
     depends_on:
       - api-gateway
     command: npm run dev -- --host 0.0.0.0
 
 volumes:
-  postgres_auth_data:
-  postgres_school_data:
-  postgres_student_data:
-  postgres_teacher_data:
-  postgres_parent_data:
-  postgres_attendance_data:
-  postgres_exam_data:
-  postgres_fees_data:
-  postgres_communication_data:
-
-networks:
-  easyschool-network:
-    driver: bridge
+  easy-school-db:

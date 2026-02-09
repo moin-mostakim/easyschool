@@ -48,20 +48,32 @@ docker-compose down
 
 ### Start PostgreSQL Databases
 ```bash
-# Start all databases using Docker Compose
-docker-compose up -d
+# Start centralized database using Docker Compose
+docker-compose up -d easy-school-db
 
 # Or if using docker compose (newer versions)
-docker compose up -d
+docker compose up -d easy-school-db
+
+# Database will be accessible at:
+# - Host: 192.168.68.105
+# - Port: 35432
 ```
 
 ### Initialize Databases
 ```bash
 # The start.sh script automatically initializes databases
-# Or manually run:
-docker exec -i easyschool_auth_db psql -U postgres -c "CREATE DATABASE IF NOT EXISTS easyschool_auth;"
-docker exec -i easyschool_school_db psql -U postgres -c "CREATE DATABASE IF NOT EXISTS easyschool_school;"
-# ... (similar for other services)
+# Or manually create databases:
+docker exec -i easy-school-db psql -U postgres -c "CREATE DATABASE easyschool_auth;"
+docker exec -i easy-school-db psql -U postgres -c "CREATE DATABASE easyschool_school;"
+docker exec -i easy-school-db psql -U postgres -c "CREATE DATABASE easyschool_student;"
+docker exec -i easy-school-db psql -U postgres -c "CREATE DATABASE easyschool_teacher;"
+docker exec -i easy-school-db psql -U postgres -c "CREATE DATABASE easyschool_parent;"
+docker exec -i easy-school-db psql -U postgres -c "CREATE DATABASE easyschool_attendance;"
+docker exec -i easy-school-db psql -U postgres -c "CREATE DATABASE easyschool_exam;"
+docker exec -i easy-school-db psql -U postgres -c "CREATE DATABASE easyschool_fees;"
+docker exec -i easy-school-db psql -U postgres -c "CREATE DATABASE easyschool_communication;"
+
+# Note: Database initialization is handled automatically via init-databases.sql
 ```
 
 ### Stop Databases
@@ -347,14 +359,16 @@ COMMUNICATION_SERVICE_URL=http://localhost:3009
 EOF
 
 # Auth Service
-cat > services/auth-service/.env << EOF
-JWT_SECRET=your-super-secret-jwt-key-change-in-production
-JWT_EXPIRES_IN=1h
-JWT_REFRESH_EXPIRES_IN=7d
-DB_HOST=localhost
-DB_PORT=5432
+cat > services/auth-s5
+DB_PORT=35432
 DB_USERNAME=postgres
 DB_PASSWORD=postgres
+DB_DATABASE=easyschool_auth
+EOF
+
+# Similar for other services...
+# Note: All services now connect to the same database host (192.168.68.105:35432)
+# but use different database names
 DB_DATABASE=easyschool_auth
 EOF
 
@@ -373,16 +387,21 @@ docker-compose up -d
 ### View Running Containers
 ```bash
 docker-compose ps
-```
-
-### View Database Logs
-```bash
-docker-compose logs -f easyschool_auth_db
+```-school-db
 ```
 
 ### Access Database
 ```bash
-# Access Auth Service database
+# Access the centralized database
+docker exec -it easy-school-db psql -U postgres
+
+# Access specific database
+docker exec -it easy-school-db psql -U postgres -d easyschool_auth
+docker exec -it easy-school-db psql -U postgres -d easyschool_school
+# ... (any other database)
+
+# Or connect from local machine:
+psql -h 192.168.68.105 -p 35432 -U postgres -d easyschool_auth
 docker exec -it easyschool_auth_db psql -U postgres -d easyschool_auth
 
 # Access School Service database
@@ -408,7 +427,13 @@ ps aux | grep "node"
 
 ### Check Port Usage
 ```bash
-# Check what's using a port
+# Check what's using-school-db psql -U postgres -c "SELECT version();"
+
+# List all databases
+docker exec -it easy-school-db psql -U postgres -c "\l"
+
+# Or from local machine:
+psql -h 192.168.68.105 -p 35432 -U postgres -c "\l
 lsof -i :3000
 lsof -i :3001
 # ... (similar for other ports)

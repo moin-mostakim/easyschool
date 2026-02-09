@@ -1,0 +1,2118 @@
+{
+	"info": {
+		"_postman_id": "easyschool-api-collection",
+		"name": "EasySchool API - All Roles",
+		"description": "Complete API collection for EasySchool microservices platform with role-based access control",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Authentication",
+			"item": [
+				{
+					"name": "Register Super Admin",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"superadmin@easyschool.com\",\n  \"password\": \"admin123\",\n  \"firstName\": \"Super\",\n  \"lastName\": \"Admin\",\n  \"role\": \"super_admin\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/auth/register",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"auth",
+								"register"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Register School Admin",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"schooladmin@easyschool.com\",\n  \"password\": \"admin123\",\n  \"firstName\": \"School\",\n  \"lastName\": \"Admin\",\n  \"role\": \"school_admin\",\n  \"schoolId\": \"{{school_id}}\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/auth/register",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"auth",
+								"register"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Register Teacher",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"teacher@easyschool.com\",\n  \"password\": \"teacher123\",\n  \"firstName\": \"John\",\n  \"lastName\": \"Teacher\",\n  \"role\": \"teacher\",\n  \"schoolId\": \"{{school_id}}\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/auth/register",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"auth",
+								"register"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Register Parent",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"parent@easyschool.com\",\n  \"password\": \"parent123\",\n  \"firstName\": \"Jane\",\n  \"lastName\": \"Parent\",\n  \"role\": \"parent\",\n  \"schoolId\": \"{{school_id}}\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/auth/register",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"auth",
+								"register"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Register Student",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"student@easyschool.com\",\n  \"password\": \"student123\",\n  \"firstName\": \"Bob\",\n  \"lastName\": \"Student\",\n  \"role\": \"student\",\n  \"schoolId\": \"{{school_id}}\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/auth/register",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"auth",
+								"register"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Login Super Admin",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = pm.response.json();",
+									"pm.environment.set(\"super_admin_token\", jsonData.accessToken);",
+									"pm.environment.set(\"refresh_token\", jsonData.refreshToken);"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"superadmin@easyschool.com\",\n  \"password\": \"admin123\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/auth/login",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"auth",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Login School Admin",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = pm.response.json();",
+									"pm.environment.set(\"school_admin_token\", jsonData.accessToken);"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"schooladmin@easyschool.com\",\n  \"password\": \"admin123\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/auth/login",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"auth",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Login Teacher",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = pm.response.json();",
+									"pm.environment.set(\"teacher_token\", jsonData.accessToken);"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"teacher@easyschool.com\",\n  \"password\": \"teacher123\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/auth/login",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"auth",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Login Parent",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = pm.response.json();",
+									"pm.environment.set(\"parent_token\", jsonData.accessToken);"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"parent@easyschool.com\",\n  \"password\": \"parent123\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/auth/login",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"auth",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Login Student",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = pm.response.json();",
+									"pm.environment.set(\"student_token\", jsonData.accessToken);"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"student@easyschool.com\",\n  \"password\": \"student123\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/auth/login",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"auth",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Profile",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/auth/profile",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"auth",
+								"profile"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Refresh Token",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = pm.response.json();",
+									"pm.environment.set(\"token\", jsonData.accessToken);"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"refreshToken\": \"{{refresh_token}}\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/auth/refresh",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"auth",
+								"refresh"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Super Admin",
+			"item": [
+				{
+					"name": "Schools",
+					"item": [
+						{
+							"name": "Get All Schools",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{super_admin_token}}"
+									}
+								],
+								"url": {
+									"raw": "{{base_url}}/schools?page=1&limit=10",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"schools"
+									],
+									"query": [
+										{
+											"key": "page",
+											"value": "1"
+										},
+										{
+											"key": "limit",
+											"value": "10"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Create School",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"var jsonData = pm.response.json();",
+											"pm.environment.set(\"school_id\", jsonData.id);"
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{super_admin_token}}"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"name\": \"Greenwood High School\",\n  \"email\": \"info@greenwood.edu\",\n  \"phone\": \"+1-555-0100\",\n  \"address\": \"123 Education Street, City, State 12345\",\n  \"domain\": \"greenwood.easyschool.com\"\n}"
+								},
+								"url": {
+									"raw": "{{base_url}}/schools",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"schools"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get School by ID",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{super_admin_token}}"
+									}
+								],
+								"url": {
+									"raw": "{{base_url}}/schools/{{school_id}}",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"schools",
+										"{{school_id}}"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Approve School",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{super_admin_token}}"
+									}
+								],
+								"url": {
+									"raw": "{{base_url}}/schools/{{school_id}}/approve",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"schools",
+										"{{school_id}}",
+										"approve"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Suspend School",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{super_admin_token}}"
+									}
+								],
+								"url": {
+									"raw": "{{base_url}}/schools/{{school_id}}/suspend",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"schools",
+										"{{school_id}}",
+										"suspend"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Get All Students",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{super_admin_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/students?page=1&limit=10",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"students"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "limit",
+									"value": "10"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Students by School",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{super_admin_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/students?page=1&limit=10&schoolId={{school_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"students"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "limit",
+									"value": "10"
+								},
+								{
+									"key": "schoolId",
+									"value": "{{school_id}}"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Teachers",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{super_admin_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/teachers?page=1&limit=10",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"teachers"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "limit",
+									"value": "10"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Parents",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{super_admin_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/parents?page=1&limit=10",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"parents"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "limit",
+									"value": "10"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "School Admin",
+			"item": [
+				{
+					"name": "Schools",
+					"item": [
+						{
+							"name": "Get Own School",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{school_admin_token}}"
+									}
+								],
+								"url": {
+									"raw": "{{base_url}}/schools/{{school_id}}",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"schools",
+										"{{school_id}}"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Update Own School",
+							"request": {
+								"method": "PUT",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{school_admin_token}}"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"name\": \"Updated School Name\",\n  \"phone\": \"+1-555-9999\"\n}"
+								},
+								"url": {
+									"raw": "{{base_url}}/schools/{{school_id}}",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"schools",
+										"{{school_id}}"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Students",
+					"item": [
+						{
+							"name": "Get Students",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{school_admin_token}}"
+									}
+								],
+								"url": {
+									"raw": "{{base_url}}/students?page=1&limit=10",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"students"
+									],
+									"query": [
+										{
+											"key": "page",
+											"value": "1"
+										},
+										{
+											"key": "limit",
+											"value": "10"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Create Student",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"var jsonData = pm.response.json();",
+											"pm.environment.set(\"student_id\", jsonData.id);"
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{school_admin_token}}"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"firstName\": \"Alice\",\n  \"lastName\": \"Johnson\",\n  \"email\": \"alice.johnson@school.com\",\n  \"dateOfBirth\": \"2010-05-15\",\n  \"grade\": \"5\",\n  \"section\": \"A\",\n  \"parentId\": \"{{parent_id}}\"\n}"
+								},
+								"url": {
+									"raw": "{{base_url}}/students",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"students"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get Student by ID",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{school_admin_token}}"
+									}
+								],
+								"url": {
+									"raw": "{{base_url}}/students/{{student_id}}",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"students",
+										"{{student_id}}"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Update Student",
+							"request": {
+								"method": "PUT",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{school_admin_token}}"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"grade\": \"6\",\n  \"section\": \"B\"\n}"
+								},
+								"url": {
+									"raw": "{{base_url}}/students/{{student_id}}",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"students",
+										"{{student_id}}"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Delete Student",
+							"request": {
+								"method": "DELETE",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{school_admin_token}}"
+									}
+								],
+								"url": {
+									"raw": "{{base_url}}/students/{{student_id}}",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"students",
+										"{{student_id}}"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Teachers",
+					"item": [
+						{
+							"name": "Get Teachers",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{school_admin_token}}"
+									}
+								],
+								"url": {
+									"raw": "{{base_url}}/teachers?page=1&limit=10",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"teachers"
+									],
+									"query": [
+										{
+											"key": "page",
+											"value": "1"
+										},
+										{
+											"key": "limit",
+											"value": "10"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Create Teacher",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"var jsonData = pm.response.json();",
+											"pm.environment.set(\"teacher_id\", jsonData.id);"
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{school_admin_token}}"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"firstName\": \"Dr. Sarah\",\n  \"lastName\": \"Williams\",\n  \"email\": \"sarah.williams@school.com\",\n  \"subject\": \"Mathematics\",\n  \"qualification\": \"M.Sc. Mathematics\"\n}"
+								},
+								"url": {
+									"raw": "{{base_url}}/teachers",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"teachers"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Parents",
+					"item": [
+						{
+							"name": "Get Parents",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{school_admin_token}}"
+									}
+								],
+								"url": {
+									"raw": "{{base_url}}/parents?page=1&limit=10",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"parents"
+									],
+									"query": [
+										{
+											"key": "page",
+											"value": "1"
+										},
+										{
+											"key": "limit",
+											"value": "10"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Create Parent",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"var jsonData = pm.response.json();",
+											"pm.environment.set(\"parent_id\", jsonData.id);"
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{school_admin_token}}"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"firstName\": \"Robert\",\n  \"lastName\": \"Smith\",\n  \"email\": \"robert.smith@email.com\",\n  \"phone\": \"+1-555-1234\",\n  \"relationship\": \"Father\"\n}"
+								},
+								"url": {
+									"raw": "{{base_url}}/parents",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"parents"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Attendance",
+					"item": [
+						{
+							"name": "Mark Attendance",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"var jsonData = pm.response.json();",
+											"pm.environment.set(\"attendance_id\", jsonData.id);"
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{school_admin_token}}"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"studentId\": \"{{student_id}}\",\n  \"date\": \"2026-02-09\",\n  \"status\": \"PRESENT\",\n  \"remarks\": \"On time\"\n}"
+								},
+								"url": {
+									"raw": "{{base_url}}/attendances",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"attendances"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get Attendance Records",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{school_admin_token}}"
+									}
+								],
+								"url": {
+									"raw": "{{base_url}}/attendances?page=1&limit=10",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"attendances"
+									],
+									"query": [
+										{
+											"key": "page",
+											"value": "1"
+										},
+										{
+											"key": "limit",
+											"value": "10"
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Exams",
+					"item": [
+						{
+							"name": "Create Exam",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"var jsonData = pm.response.json();",
+											"pm.environment.set(\"exam_id\", jsonData.id);"
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{school_admin_token}}"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"name\": \"Mid-Term Mathematics Exam\",\n  \"subject\": \"Mathematics\",\n  \"date\": \"2026-02-15\",\n  \"maxMarks\": 100,\n  \"description\": \"Mid-term examination for Grade 5\"\n}"
+								},
+								"url": {
+									"raw": "{{base_url}}/exams",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"exams"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get Exams",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{school_admin_token}}"
+									}
+								],
+								"url": {
+									"raw": "{{base_url}}/exams?page=1&limit=10",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"exams"
+									],
+									"query": [
+										{
+											"key": "page",
+											"value": "1"
+										},
+										{
+											"key": "limit",
+											"value": "10"
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Fees",
+					"item": [
+						{
+							"name": "Create Fee",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"var jsonData = pm.response.json();",
+											"pm.environment.set(\"fee_id\", jsonData.id);"
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{school_admin_token}}"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"studentId\": \"{{student_id}}\",\n  \"amount\": 500.00,\n  \"dueDate\": \"2026-03-01\",\n  \"description\": \"Monthly tuition fee\"\n}"
+								},
+								"url": {
+									"raw": "{{base_url}}/fees",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"fees"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Record Fee Payment",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{school_admin_token}}"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"amount\": 500.00,\n  \"paymentDate\": \"2026-02-09\",\n  \"paymentMethod\": \"CASH\"\n}"
+								},
+								"url": {
+									"raw": "{{base_url}}/fees/{{fee_id}}/payment",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"fees",
+										"{{fee_id}}",
+										"payment"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get Fees",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{school_admin_token}}"
+									}
+								],
+								"url": {
+									"raw": "{{base_url}}/fees?page=1&limit=10",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"fees"
+									],
+									"query": [
+										{
+											"key": "page",
+											"value": "1"
+										},
+										{
+											"key": "limit",
+											"value": "10"
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Teacher",
+			"item": [
+				{
+					"name": "Students",
+					"item": [
+						{
+							"name": "Get Students",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{teacher_token}}"
+									}
+								],
+								"url": {
+									"raw": "{{base_url}}/students?page=1&limit=10",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"students"
+									],
+									"query": [
+										{
+											"key": "page",
+											"value": "1"
+										},
+										{
+											"key": "limit",
+											"value": "10"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get Student by ID",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{teacher_token}}"
+									}
+								],
+								"url": {
+									"raw": "{{base_url}}/students/{{student_id}}",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"students",
+										"{{student_id}}"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Attendance",
+					"item": [
+						{
+							"name": "Mark Attendance",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{teacher_token}}"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"studentId\": \"{{student_id}}\",\n  \"date\": \"2026-02-09\",\n  \"status\": \"PRESENT\",\n  \"remarks\": \"Participated actively\"\n}"
+								},
+								"url": {
+									"raw": "{{base_url}}/attendances",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"attendances"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get Attendance Records",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{teacher_token}}"
+									}
+								],
+								"url": {
+									"raw": "{{base_url}}/attendances?page=1&limit=10&studentId={{student_id}}",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"attendances"
+									],
+									"query": [
+										{
+											"key": "page",
+											"value": "1"
+										},
+										{
+											"key": "limit",
+											"value": "10"
+										},
+										{
+											"key": "studentId",
+											"value": "{{student_id}}"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Update Attendance",
+							"request": {
+								"method": "PUT",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{teacher_token}}"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"status\": \"LATE\",\n  \"remarks\": \"Arrived 10 minutes late\"\n}"
+								},
+								"url": {
+									"raw": "{{base_url}}/attendances/{{attendance_id}}",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"attendances",
+										"{{attendance_id}}"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Exams",
+					"item": [
+						{
+							"name": "Create Exam",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{teacher_token}}"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"name\": \"Unit Test - Chapter 5\",\n  \"subject\": \"Mathematics\",\n  \"date\": \"2026-02-10\",\n  \"maxMarks\": 50,\n  \"description\": \"Unit test for Chapter 5\"\n}"
+								},
+								"url": {
+									"raw": "{{base_url}}/exams",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"exams"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Add Exam Marks",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{teacher_token}}"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"studentId\": \"{{student_id}}\",\n  \"marksObtained\": 45,\n  \"remarks\": \"Excellent performance\"\n}"
+								},
+								"url": {
+									"raw": "{{base_url}}/exams/{{exam_id}}/marks",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"exams",
+										"{{exam_id}}",
+										"marks"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get Exam Results",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{teacher_token}}"
+									}
+								],
+								"url": {
+									"raw": "{{base_url}}/exams/{{exam_id}}/results",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"exams",
+										"{{exam_id}}",
+										"results"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Communications",
+					"item": [
+						{
+							"name": "Create Notice",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{teacher_token}}"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"title\": \"Parent-Teacher Meeting\",\n  \"content\": \"Please attend the parent-teacher meeting on February 15th at 3 PM.\"\n}"
+								},
+								"url": {
+									"raw": "{{base_url}}/communications/notices",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"communications",
+										"notices"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Parent",
+			"item": [
+				{
+					"name": "Get Own Children",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{parent_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/students?page=1&limit=10",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"students"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "limit",
+									"value": "10"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Child's Attendance",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{parent_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/attendances?page=1&limit=30&studentId={{student_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"attendances"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "limit",
+									"value": "30"
+								},
+								{
+									"key": "studentId",
+									"value": "{{student_id}}"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Child's Exam Results",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{parent_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/exams?page=1&limit=10",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"exams"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "limit",
+									"value": "10"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Child's Fees",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{parent_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/fees?page=1&limit=10&studentId={{student_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"fees"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "limit",
+									"value": "10"
+								},
+								{
+									"key": "studentId",
+									"value": "{{student_id}}"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Notices",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{parent_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/communications/notices?page=1&limit=10",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"communications",
+								"notices"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "limit",
+									"value": "10"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Messages",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{parent_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/communications/messages?page=1&limit=10",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"communications",
+								"messages"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "limit",
+									"value": "10"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Send Message",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{parent_token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"title\": \"Question about homework\",\n  \"content\": \"Could you please clarify the homework assignment for tomorrow?\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/communications/messages",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"communications",
+								"messages"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Student",
+			"item": [
+				{
+					"name": "Get Own Attendance",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{student_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/attendances?page=1&limit=30",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"attendances"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "limit",
+									"value": "30"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Own Exam Results",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{student_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/exams?page=1&limit=10",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"exams"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "limit",
+									"value": "10"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Own Fees",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{student_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/fees?page=1&limit=10",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"fees"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "limit",
+									"value": "10"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Notices",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{student_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/communications/notices?page=1&limit=10",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"communications",
+								"notices"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "limit",
+									"value": "10"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Messages",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{student_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/communications/messages?page=1&limit=10",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"communications",
+								"messages"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "limit",
+									"value": "10"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:3000/api",
+			"type": "string"
+		},
+		{
+			"key": "token",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "super_admin_token",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "school_admin_token",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "teacher_token",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "parent_token",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "student_token",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "refresh_token",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "school_id",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "student_id",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "teacher_id",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "parent_id",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "attendance_id",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "exam_id",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "fee_id",
+			"value": "",
+			"type": "string"
+		}
+	]
+}
